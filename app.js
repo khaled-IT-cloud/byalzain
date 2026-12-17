@@ -1,5 +1,5 @@
 (() => {
-  const page = location.pathname.split('/').pop().toLowerCase() || 'home.html';
+  const page = location.pathname.split('/').pop().toLowerCase() || 'index.html';
   const icons = {
     home: '<svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10M9 20v-6h6v6"/></svg>',
     grid: '<svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>',
@@ -11,7 +11,7 @@
   const header = document.createElement('header');
   header.className = 'app-header';
   header.innerHTML = `
-    <a class="app-brand" href="home.html">by <span>AlZein</span></a>
+    <a class="app-brand" href="index.html">by <span>AlZein</span></a>
     <div class="app-header-actions">
       <a class="app-icon-btn" href="cart.html" aria-label="سلة التسوق">
         ${icons.cart}<span class="app-cart-badge" id="appCartBadge">0</span>
@@ -27,13 +27,13 @@
   const nav = document.createElement('nav');
   nav.className = 'app-bottom-nav';
   nav.setAttribute('aria-label', 'التنقل الرئيسي');
-  const isHome = page === 'home.html' || page === '';
+  const isHome = page === 'index.html' || page === '';
   const isCart = page === 'cart.html';
   nav.innerHTML = `
-    <a class="${isHome ? 'active' : ''}" href="home.html">${icons.home}<span>الرئيسية</span></a>
-    <a class="${['accessories.html','bags.html','cups.html'].includes(page) ? 'active' : ''}" href="home.html#categories">${icons.grid}<span>التشكيلة</span></a>
+    <a class="${isHome ? 'active' : ''}" href="index.html">${icons.home}<span>الرئيسية</span></a>
+    <a class="${['accessories.html','bags.html','cups.html'].includes(page) ? 'active' : ''}" href="index.html#categories">${icons.grid}<span>التشكيلة</span></a>
     <a class="${isCart ? 'active' : ''}" href="cart.html">${icons.cart}<span>السلة</span></a>
-    <a href="home.html#footer">${icons.contact}<span>تواصلي</span></a>`;
+    <a href="index.html#footer">${icons.contact}<span>تواصلي</span></a>`;
   document.body.append(nav);
 
   function syncBadge() {

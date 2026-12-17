@@ -1,7 +1,7 @@
-const CACHE = 'alzein-v1';
+const CACHE = 'alzein-v2';
 const CORE = [
   './',
-  './home.html',
+  './index.html',
   './accessories.html',
   './bags.html',
   './cups.html',
@@ -33,6 +33,6 @@ self.addEventListener('fetch', event => {
       const copy = response.clone();
       caches.open(CACHE).then(cache => cache.put(event.request, copy));
       return response;
-    }).catch(() => caches.match('./home.html')))
+    }).catch(() => caches.match('./index.html')))
   );
 });

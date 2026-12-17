@@ -412,58 +412,13 @@
   </style>
 </head>
 <body>
-  <script>
-// ============================================
-// حماية لوحة تحكم المشرف بكلمة مرور
-// ============================================
-(function() {
-    // 🔑 كلمة المرور - يمكنك تغييرها إلى أي رقم تريده
-    const ADMIN_PASSWORD = "PASSWORD";
-    
-    // مدة الجلسة (بالمللي ثانية) - 8 ساعات
-    const SESSION_DURATION = 8 * 60 * 60 * 1000;
-    
-    // التحقق مما إذا كان هناك جلسة نشطة
-    const adminSession = localStorage.getItem('admin_session');
-    const sessionTime = localStorage.getItem('admin_session_time');
-    
-    let isAuthenticated = false;
-    
-    if (adminSession && sessionTime) {
-        const now = new Date().getTime();
-        if (now - parseInt(sessionTime) < SESSION_DURATION) {
-            isAuthenticated = true;
-        } else {
-            // انتهت الجلسة
-            localStorage.removeItem('admin_session');
-            localStorage.removeItem('admin_session_time');
-        }
-    }
-    
-    if (!isAuthenticated) {
-        // طلب كلمة المرور
-        let userPassword = prompt("🔐 لوحة تحكم المشرف - By AlZein\n\nالرجاء إدخال كلمة المرور للوصول:");
-        
-        if (userPassword === ADMIN_PASSWORD) {
-            // حفظ الجلسة
-            localStorage.setItem('admin_session', 'true');
-            localStorage.setItem('admin_session_time', new Date().getTime().toString());
-            alert("✅ تم الدخول بنجاح! مرحباً أيها المدير.");
-        } else {
-            alert("❌ كلمة المرور غير صحيحة! سيتم توجيهك للصفحة الرئيسية.");
-            window.location.href = "home.html";
-        }
-    }
-})();
-</script>
 <div class="container">
   <!-- Header -->
   <div class="header">
     <h1><span class="admin-mark">AZ</span><span>لوحة تحكم المشرف <small>By AlZein</small></span></h1>
     <div class="header-actions">
       <button class="btn" onclick="exportOrdersToCSV()">📊 تصدير الطلبات</button>
-      <button class="btn btn-outline" onclick="window.location.href='home.html'">🏠 المتجر</button>
-     <button class="btn btn-outline" onclick="logoutAdmin()">🚪 تسجيل خروج</button>
+      <button class="btn btn-outline" onclick="window.location.href='index.html'">🏠 المتجر</button>
     </div>
   </div>
 
@@ -960,14 +915,6 @@
   
   // تحميل البيانات
   loadData();
-  // تسجيل خروج المشرف
-function logoutAdmin() {
-    if (confirm("هل تريد تسجيل الخروج من لوحة التحكم؟")) {
-        localStorage.removeItem('admin_session');
-        localStorage.removeItem('admin_session_time');
-        window.location.href = "home.html";
-    }
-}
 </script>
 <!-- إعدادات Telegram Bot -->
 <style>
