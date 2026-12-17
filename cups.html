@@ -307,14 +307,14 @@
 
 <script>
   const cupsInventory = [
-    { id:201, name:"black stanley", category:"stanley", price:10, oldPrice:12, badge:"جديد", img:"WhatsApp Unknown 2026-05-18 at 2.10.09 PM/cups/WhatsApp Image 2026-05-18 at 1.54.15 PM (2).jpeg", icon:"🥤" },
-    { id:202, name:"pink stanley", category:"stanley", price:10, oldPrice:12, badge:"تخفيض", img:"WhatsApp Unknown 2026-05-18 at 2.10.09 PM/cups/WhatsApp Image 2026-05-18 at 1.54.16 PM (1).jpeg", icon:"🥤" },
-    { id:203, name:"white ice cup", category:"ice cup", price:8, oldPrice:10, badge:"جديد", img:"WhatsApp Unknown 2026-05-18 at 2.10.09 PM/cups/WhatsApp Image 2026-05-18 at 3.58.40 PM.jpeg", icon:"🎁" },
-    { id:204, name:"blue ice cup", category:"ice cup", price:8, oldPrice:10, badge:"", img:"WhatsApp Unknown 2026-05-18 at 2.10.09 PM/cups/WhatsApp Image 2026-05-18 at 3.58.43 PM.jpeg", icon:"🧳" },
-    { id:205, name:"orange ice cup", category:"ice cup", price:8, oldPrice:10, badge:"توفير", img:"WhatsApp Unknown 2026-05-18 at 2.10.09 PM/cups/WhatsApp Image 2026-05-18 at 3.58.46 PM.jpeg", icon:"🥤" },
-    { id:206, name:"gry ice cup", category:"ice cup", price:8, oldPrice:10, badge:"توفير", img:"WhatsApp Unknown 2026-05-18 at 2.10.09 PM/cups/WhatsApp Image 2026-05-18 at 3.58.52 PM.jpeg", icon:"🥤" },
-    { id:207, name:"black ice cup", category:"ice cup", price:8, oldPrice:10, badge:"هدية مثالية", img:"WhatsApp Unknown 2026-05-18 at 2.10.09 PM/cups/WhatsApp Image 2026-05-18 at 3.58.57 PM.jpeg", icon:"🎁" },
-    { id:208, name:"pink ice cup", category:"ice cup", price:8, oldPrice:10, badge:"الأكثر مبيعاً", img:"WhatsApp Unknown 2026-05-18 at 2.10.09 PM/cups/WhatsApp Image 2026-05-18 at 3.59.02 PM.jpeg", icon:"🏃‍♀️" },
+    { id:201, name:"black stanley", category:"stanley", price:10, oldPrice:12, badge:"جديد", img:"whatsapp unknown 2026-05-18 at 2.10.09 pm/cups/whatsapp image 2026-05-18 at 1.54.15 pm (2).jpeg", icon:"🥤" },
+    { id:202, name:"pink stanley", category:"stanley", price:10, oldPrice:12, badge:"تخفيض", img:"whatsapp unknown 2026-05-18 at 2.10.09 pm/cups/whatsapp image 2026-05-18 at 1.54.16 pm (1).jpeg", icon:"🥤" },
+    { id:203, name:"white ice cup", category:"ice cup", price:8, oldPrice:10, badge:"جديد", img:"whatsapp unknown 2026-05-18 at 2.10.09 pm/cups/whatsapp image 2026-05-18 at 3.58.40 pm.jpeg", icon:"🎁" },
+    { id:204, name:"blue ice cup", category:"ice cup", price:8, oldPrice:10, badge:"", img:"whatsapp unknown 2026-05-18 at 2.10.09 pm/cups/whatsapp image 2026-05-18 at 3.58.43 pm.jpeg", icon:"🧳" },
+    { id:205, name:"orange ice cup", category:"ice cup", price:8, oldPrice:10, badge:"توفير", img:"whatsapp unknown 2026-05-18 at 2.10.09 pm/cups/whatsapp image 2026-05-18 at 3.58.46 pm.jpeg", icon:"🥤" },
+    { id:206, name:"gry ice cup", category:"ice cup", price:8, oldPrice:10, badge:"توفير", img:"whatsapp unknown 2026-05-18 at 2.10.09 pm/cups/whatsapp image 2026-05-18 at 3.58.52 pm.jpeg", icon:"🥤" },
+    { id:207, name:"black ice cup", category:"ice cup", price:8, oldPrice:10, badge:"هدية مثالية", img:"whatsapp unknown 2026-05-18 at 2.10.09 pm/cups/whatsapp image 2026-05-18 at 3.58.57 pm.jpeg", icon:"🎁" },
+    { id:208, name:"pink ice cup", category:"ice cup", price:8, oldPrice:10, badge:"الأكثر مبيعاً", img:"whatsapp unknown 2026-05-18 at 2.10.09 pm/cups/whatsapp image 2026-05-18 at 3.59.02 pm.jpeg", icon:"🏃‍♀️" },
   ];
 
   let activeFilter = "all";
@@ -338,7 +338,7 @@
       return `
         <div class="prod-card">
           ${badgeHtml}
-          <img class="prod-img" src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.src='whatsapp unknown 2026-05-18 at 2.10.09 pm/Gemini_Generated_Image_hz62mbhz62mbhz62.png'">
+          <img class="prod-img" src="${item.img}" alt="${item.name}" loading="lazy" onerror="this.src='whatsapp unknown 2026-05-18 at 2.10.09 pm/gemini_generated_image_hz62mbhz62mbhz62.png'">
           <div class="prod-info">
             <div class="prod-category">${getCategoryName(item.category)}</div>
             <div class="prod-name">${item.name}</div>
