@@ -1,4 +1,4 @@
-const CACHE = 'alzein-v4';
+const CACHE = 'alzein-v5';
 const CORE = [
   './',
   './index.html',

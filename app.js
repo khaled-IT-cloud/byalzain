@@ -190,4 +190,62 @@
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
   }
+
+  const installBanner = document.createElement('aside');
+  installBanner.className = 'app-install-banner';
+  installBanner.setAttribute('aria-label', 'تحميل تطبيق By AlZein');
+  installBanner.innerHTML = `
+    <img src="icon-192.png?v=2" alt="By AlZein"/>
+    <div class="app-install-copy">
+      <strong>حمّل تطبيق By AlZein</strong>
+      <span>تسوّقي أسرع ووصول أسهل من هاتفك</span>
+    </div>
+    <button type="button" class="app-install-action">تحميل التطبيق</button>
+    <button type="button" class="app-install-close" aria-label="إغلاق">×</button>`;
+  document.body.append(installBanner);
+
+  let installPrompt = null;
+  const installAction = installBanner.querySelector('.app-install-action');
+  const installClose = installBanner.querySelector('.app-install-close');
+  const standalone = matchMedia('(display-mode: standalone)').matches ||
+    window.navigator.standalone === true;
+
+  function showInstallBanner() {
+    if (standalone || sessionStorage.getItem('alzein_install_dismissed') === 'true') return;
+    installBanner.classList.add('is-visible');
+  }
+
+  function hideInstallBanner() {
+    installBanner.classList.remove('is-visible');
+  }
+
+  installClose.addEventListener('click', () => {
+    sessionStorage.setItem('alzein_install_dismissed', 'true');
+    hideInstallBanner();
+  });
+
+  installAction.addEventListener('click', async () => {
+    if (installPrompt) {
+      installPrompt.prompt();
+      await installPrompt.userChoice;
+      installPrompt = null;
+      hideInstallBanner();
+      return;
+    }
+
+    alert('لتحميل التطبيق: افتحي قائمة المتصفح ثم اختاري "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق".');
+  });
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    installPrompt = event;
+    showInstallBanner();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    installPrompt = null;
+    hideInstallBanner();
+  });
+
+  setTimeout(showInstallBanner, 2500);
 })();
