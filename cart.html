@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta name="theme-color" content="#24140D"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <link rel="manifest" href="manifest.json"/>
+  <title>By AlZein – سلة التسوق الموحدة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="app.css"/>
+  <script defer src="theme.js"></script>
+  <script defer src="app.js"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    :root {
+      --walnut: #3b2410;
+      --caramel: #c9964a;
+      --cream: #f7f0e6;
+      --parchment: #ede0cc;
+      --gold: #d4a843;
+      --dark: #1a0f06;
+      --mid: #2e1a0e;
+      --white: #fdf9f4;
+    }
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'Tajawal', sans-serif;
+      direction: rtl;
+    }
+    .bg-texture {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.7' numOctaves='3'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+    }
+    .wrapper {
+      position: relative;
+      z-index: 2;
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    
+    /* navigation */
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.2rem 0;
+      border-bottom: 1px solid rgba(201,150,74,.2);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .logo a {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.6rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: .04em;
+    }
+    .logo span {
+      font-style: normal;
+      font-weight: 500;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.2rem;
+      list-style: none;
+      margin: 0 auto;
+    }
+    .nav-links a {
+      color: var(--parchment);
+      text-decoration: none;
+      font-size: .82rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: color .25s;
+    }
+    .nav-links a:hover {
+      color: var(--gold);
+    }
+    .empty-space {
+      width: 80px;
+    }
+    .back-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,150,74,.15);
+      border: 1px solid var(--caramel);
+      color: var(--caramel);
+      padding: 0.5rem 1.2rem;
+      border-radius: 0;
+      font-family: 'Tajawal', sans-serif;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-decoration: none;
+      transition: all .3s;
+    }
+    .back-home:hover {
+      background: var(--caramel);
+      color: var(--dark);
+    }
+    
+    /* page header */
+    .page-header {
+      text-align: center;
+      padding: 2rem 0 1rem;
+    }
+    .breadcrumb {
+      font-size: .75rem;
+      letter-spacing: .15em;
+      color: var(--caramel);
+      margin-bottom: 1rem;
+    }
+    .page-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 400;
+      color: var(--cream);
+    }
+    .page-title em {
+      color: var(--gold);
+      font-style: italic;
+    }
+    
+    /* cart layout */
+    .cart-main {
+      display: grid;
+      grid-template-columns: 1fr 400px;
+      gap: 2rem;
+      margin: 2rem 0 4rem;
+    }
+    .cart-items-section {
+      background: var(--mid);
+      border: 1px solid rgba(201,150,74,.15);
+      padding: 1.5rem;
+    }
+    .cart-summary {
+      background: var(--mid);
+      border: 1px solid rgba(201,150,74,.2);
+      padding: 1.5rem;
+      height: fit-content;
+      position: sticky;
+      top: 20px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      border-right: 3px solid var(--caramel);
+      padding-right: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .cart-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+    .cart-table th, .cart-table td {
+      padding: 1rem 0.5rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(201,150,74,.1);
+      vertical-align: middle;
+    }
+    .cart-table th {
+      color: var(--caramel);
+      font-weight: 500;
+      font-size: .8rem;
+      letter-spacing: .1em;
+    }
+    .product-cell {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      text-align: right;
+    }
+    .product-img {
+      width: 65px;
+      height: 65px;
+      background: var(--walnut);
+      border: 1px solid rgba(201,150,74,.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      flex-shrink: 0;
+      border-radius: 8px;
+    }
+    .product-info {
+      text-align: right;
+    }
+    .product-name {
+      font-size: .9rem;
+      font-weight: 500;
+      color: var(--cream);
+    }
+    .product-category {
+      font-size: .65rem;
+      color: var(--caramel);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+    .qty-control {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .qty-btn {
+      background: rgba(201,150,74,.12);
+      border: 1px solid rgba(201,150,74,.4);
+      width: 28px;
+      height: 28px;
+      color: var(--caramel);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all .2s;
+      border-radius: 4px;
+    }
+    .qty-btn:hover {
+      background: var(--caramel);
+      color: var(--dark);
+    }
+    .qty-num {
+      min-width: 28px;
+      text-align: center;
+      font-size: .9rem;
+    }
+    .remove-item {
+      background: none;
+      border: none;
+      color: #b35f3b;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: color .2s;
+    }
+    .remove-item:hover {
+      color: #e67e4a;
+    }
+    .price-cell {
+      font-weight: 500;
+      color: var(--gold);
+    }
+    .empty-cart {
+      text-align: center;
+      padding: 4rem 2rem;
+      color: rgba(237,224,204,.5);
+    }
+    .empty-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+    
+    /* Shipping Form */
+    .shipping-form {
+      margin-top: 1rem;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: .75rem;
+      color: var(--caramel);
+      margin-bottom: 0.3rem;
+      letter-spacing: .05em;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      background: rgba(26,15,6,.8);
+      border: 1px solid rgba(201,150,74,.3);
+      padding: 0.7rem;
+      color: var(--cream);
+      font-family: 'Tajawal', sans-serif;
+      font-size: .85rem;
+      border-radius: 5px;
+      transition: all .3s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      outline: none;
+      border-color: var(--gold);
+      background: rgba(26,15,6,1);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder {
+      color: rgba(237,224,204,.3);
+    }
+    .row-2cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      border-bottom: 1px solid rgba(201,150,74,.1);
+      font-size: .9rem;
+    }
+    .summary-total {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--gold);
+      margin-top: 0.5rem;
+      padding-top: 0.8rem;
+      border-top: 2px solid var(--caramel);
+    }
+    .checkout-btn {
+      width: 100%;
+      background: var(--caramel);
+      border: none;
+      color: var(--dark);
+      padding: 1rem;
+      font-family: 'Tajawal', sans-serif;
+      font-size: 1rem;
+      letter-spacing: .12em;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1.5rem;
+      transition: background .3s;
+      border-radius: 5px;
+    }
+    .checkout-btn:hover {
+      background: var(--gold);
+    }
+    .clear-cart-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(201,150,74,.4);
+      color: var(--caramel);
+      padding: 0.8rem;
+      font-family: 'Tajawal', sans-serif;
+      font-size: .85rem;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: all .3s;
+      border-radius: 5px;
+    }
+    .clear-cart-btn:hover {
+      background: rgba(201,150,74,.1);
+      color: var(--gold);
+    }
+    .continue-shop {
+      display: inline-block;
+      margin-top: 1rem;
+      color: var(--caramel);
+      text-decoration: none;
+      font-size: .8rem;
+      border-bottom: 1px dashed var(--caramel);
+    }
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background: #3b2410;
+      border: 1px solid var(--gold);
+      color: var(--cream);
+      padding: .8rem 1.4rem;
+      font-size: .8rem;
+      z-index: 500;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: all .3s;
+      pointer-events: none;
+      border-radius: 8px;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    footer {
+      background: #0f0803;
+      padding: 2rem;
+      margin-top: 3rem;
+      text-align: center;
+      border-top: 1px solid rgba(201,150,74,.1);
+      font-size: .75rem;
+      color: rgba(237,224,204,.4);
+    }
+    footer span {
+      color: var(--caramel);
+    }
+    @media (max-width: 860px) {
+      .cart-main {
+        grid-template-columns: 1fr;
+      }
+      .cart-summary {
+        position: static;
+      }
+      .product-cell {
+        flex-direction: column;
+        text-align: center;
+      }
+      .cart-table th, .cart-table td {
+        padding: 0.8rem 0.3rem;
+      }
+      .wrapper {
+        padding: 0 1rem;
+      }
+      .nav {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .nav-links {
+        justify-content: center;
+        margin: 0;
+      }
+      .empty-space {
+        display: none;
+      }
+      .row-2cols {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="bg-texture"></div>
+<div class="wrapper">
+
+  <!-- navigation -->
+  <div class="nav">
+    <div class="logo"><a href="home.html">by <span>AlZein</span></a></div>
+    <ul class="nav-links">
+      <li><a href="home.html">الرئيسية</a></li>
+      <li><a href="accessories.html">إكسسوارات</a></li>
+      <li><a href="bags.html">حقائب</a></li>
+      <li><a href="cups.html">الأكواب</a></li>
+    </ul>
+    <a href="home.html" class="back-home">🏠 العودة للمتجر</a>
+  </div>
+
+  <!-- page header -->
+  <div class="page-header">
+    <div class="breadcrumb">✦ سلة التسوق الموحدة ✦</div>
+    <h1 class="page-title">جميع <em>مشترياتكِ</em> في مكان واحد</h1>
+  </div>
+
+  <!-- unified cart content -->
+  <div class="cart-main">
+    <div class="cart-items-section">
+      <div class="section-title">🛍 عناصر السلة (<span id="cartItemsCount">0</span>)</div>
+      <div id="cartItemsList">
+        <div class="empty-cart">
+          <div class="empty-icon">🛒</div>
+          <p>سلتكِ فارغة حالياً</p>
+          <a href="home.html" class="continue-shop">✨ تسوقي الآن من الأقسام ✨</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <div class="section-title">📋 ملخص الطلب</div>
+      
+      <!-- نموذج معلومات التوصيل -->
+      <div class="shipping-form">
+        <div class="form-group">
+          <label>👤 الاسم الكامل</label>
+          <input type="text" id="customerName" placeholder="أدخل اسمك الكامل" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label>📞 رقم الهاتف</label>
+          <input type="tel" id="customerPhone" placeholder="أدخل رقم هاتفك للتواصل" autocomplete="off">
+        </div>
+        <div class="row-2cols">
+          <div class="form-group">
+            <label>📍 المدينة</label>
+            <select id="customerCity">
+              <option value="">اختر المدينة</option>
+              <option value="عمان">عمان</option>
+              <option value="الزرقاء">الزرقاء</option>
+              <option value="إربد">إربد</option>
+              <option value="السلط">السلط</option>
+              <option value="مادبا">مادبا</option>
+              <option value="الكرك">الكرك</option>
+              <option value="معان">معان</option>
+              <option value="العقبة">العقبة</option>
+              <option value="جرش">جرش</option>
+              <option value="عجلون">عجلون</option>
+              <option value="المفرق">المفرق</option>
+              <option value="الطفيلة">الطفيلة</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>📮 الرمز البريدي (اختياري)</label>
+            <input type="text" id="customerPostal" placeholder="الرمز البريدي" autocomplete="off">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>🏠 العنوان التفصيلي</label>
+          <textarea id="customerAddress" rows="2" placeholder="العنوان بالتفصيل (الشارع، رقم المنزل، الطابق، المعلم القريب...)"></textarea>
+        </div>
+        <div class="form-group">
+          <label>📝 ملاحظات إضافية (اختياري)</label>
+          <textarea id="customerNotes" rows="2" placeholder="أي ملاحظات إضافية للطلب..."></textarea>
+        </div>
+      </div>
+      
+      <div class="summary-row">
+        <span>المجموع الفرعي</span>
+        <span id="subtotal">0.00 JD</span>
+      </div>
+      <div class="summary-row">
+        <span>الشحن</span>
+        <span id="shipping">3.00 JD</span>
+      </div>
+      <div class="summary-row summary-total">
+        <strong>الإجمالي</strong>
+        <strong id="grandTotal">0.00 JD</strong>
+      </div>
+      <button class="checkout-btn" id="checkoutBtn">إتمام الشراء 🛍</button>
+      <button class="clear-cart-btn" id="clearCartBtn">🗑 تفريغ السلة</button>
+      <div style="text-align: center; margin-top: 1rem;">
+        <a href="home.html" class="continue-shop">+ أضيفي المزيد من المنتجات</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2027 <span>By AlZein</span> — سلة موحدة · تسوق سهل · أناقة لا حدود لها</p>
+  </footer>
+</div>
+<div class="toast" id="toastMsg"></div>
+
+<script>
+  // ============================================
+  // إعدادات إشعارات الـ Worker
+  // ============================================
+  
+  // رابط الـ Worker الخاص بك
+  const WORKER_URL = "https://byalzein-notifier.najoraking.workers.dev";
+  
+  // دالة إرسال إشعار إلى الـ Worker
+  async function sendNotificationToWorker(orderData) {
+    try {
+      const response = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(orderData)
+      });
+      
+      const result = await response.json();
+      console.log('✅ تم إرسال الإشعار:', result);
+      return true;
+      
+    } catch(error) {
+      console.error('❌ خطأ في إرسال الإشعار:', error);
+      return false;
+    }
+  }
+
+  // ------------------- السلة الموحدة -------------------
+  let unifiedCart = [];
+
+  // تحميل السلة من localStorage
+  function loadUnifiedCart() {
+    const stored = localStorage.getItem("unified_cart");
+    if (stored) {
+      try {
+        unifiedCart = JSON.parse(stored);
+      } catch(e) {
+        unifiedCart = [];
+      }
+    } else {
+      unifiedCart = [];
+    }
+    renderCartUI();
+  }
+
+  // حفظ السلة
+  function saveUnifiedCart() {
+    localStorage.setItem("unified_cart", JSON.stringify(unifiedCart));
+    renderCartUI();
+    updateCartBadge();
+  }
+
+  // تحديث العدد على أيقونة السلة
+  function updateCartBadge() {
+    const total = unifiedCart.reduce((sum, item) => sum + item.quantity, 0);
+    const badge = document.getElementById('unifiedCartBadge');
+    if (badge) badge.innerText = total;
+  }
+
+  // تحديث الكمية
+  function updateQuantity(id, delta) {
+    const index = unifiedCart.findIndex(item => item.id === id);
+    if (index !== -1) {
+      const newQty = unifiedCart[index].quantity + delta;
+      if (newQty <= 0) {
+        unifiedCart.splice(index, 1);
+      } else {
+        unifiedCart[index].quantity = newQty;
+      }
+      saveUnifiedCart();
+      showToast(newQty > 0 ? `✓ تم تحديث الكمية` : `🗑 تم إزالة المنتج`);
+    }
+  }
+
+  // إزالة منتج
+  function removeItem(id) {
+    unifiedCart = unifiedCart.filter(item => item.id !== id);
+    saveUnifiedCart();
+    showToast("🗑 تم إزالة المنتج من السلة");
+  }
+
+  // تفريغ السلة بالكامل
+  function clearCart() {
+    if (unifiedCart.length === 0) {
+      showToast("⚠️ السلة فارغة بالفعل");
+      return;
+    }
+    if (confirm("هل أنت متأكدة من تفريغ السلة بالكامل؟")) {
+      unifiedCart = [];
+      saveUnifiedCart();
+      showToast("🗑 تم تفريغ السلة");
+    }
+  }
+
+  // حساب المجاميع
+  function calculateTotals() {
+    const subtotal = unifiedCart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const shipping = subtotal > 0 ? 3.00 : 0;
+    const total = subtotal + shipping;
+    return { subtotal, shipping, total };
+  }
+
+  // عرض واجهة السلة
+  function renderCartUI() {
+    const container = document.getElementById('cartItemsList');
+    const countSpan = document.getElementById('cartItemsCount');
+    const subtotalSpan = document.getElementById('subtotal');
+    const grandTotalSpan = document.getElementById('grandTotal');
+    const shippingSpan = document.getElementById('shipping');
+    
+    const totalItems = unifiedCart.reduce((sum, i) => sum + i.quantity, 0);
+    if (countSpan) countSpan.innerText = totalItems;
+    
+    const { subtotal, shipping, total } = calculateTotals();
+    if (subtotalSpan) subtotalSpan.innerText = subtotal.toFixed(2) + " JD";
+    if (grandTotalSpan) grandTotalSpan.innerText = total.toFixed(2) + " JD";
+    if (shippingSpan) shippingSpan.innerText = subtotal > 0 ? "3.00 JD" : "0.00 JD";
+    
+    if (!unifiedCart.length) {
+      container.innerHTML = `
+        <div class="empty-cart">
+          <div class="empty-icon">🛍️</div>
+          <p>سلتكِ الموحدة فارغة حالياً</p>
+          <p style="font-size:0.8rem; margin-top:0.5rem;">يمكنك التسوق من أقسام الإكسسوارات، الحقائب أو الأكواب وإضافة المنتجات إلى سلة واحدة</p>
+          <a href="home.html" class="continue-shop">✨ تصفحي المتجر الآن ✨</a>
+        </div>
+      `;
+      return;
+    }
+    
+    // إنشاء الجدول
+    let tableHtml = `
+      <table class="cart-table">
+        <thead>
+          <tr><th>المنتج</th><th>السعر</th><th>الكمية</th><th>الإجمالي</th><th></th></tr>
+        </thead>
+        <tbody>
+    `;
+    unifiedCart.forEach(item => {
+      const itemTotal = item.price * item.quantity;
+      tableHtml += `
+        <tr>
+          <td>
+            <div class="product-cell">
+              <div class="product-img">${item.icon || getIconByCategory(item.category)}</div>
+              <div class="product-info">
+                <div class="product-name">${escapeHtml(item.name)}</div>
+                <div class="product-category">${getCategoryDisplay(item.category)}</div>
+              </div>
+            </div>
+          </td>
+          <td class="price-cell">${item.price.toFixed(2)} JD</td>
+          <td>
+            <div class="qty-control">
+              <button class="qty-btn" onclick="updateQuantity('${item.id}', -1)">−</button>
+              <span class="qty-num">${item.quantity}</span>
+              <button class="qty-btn" onclick="updateQuantity('${item.id}', 1)">+</button>
+            </div>
+          </td>
+          <td class="price-cell">${itemTotal.toFixed(2)} JD</td>
+          <td><button class="remove-item" onclick="removeItem('${item.id}')" title="إزالة">✕</button></td>
+        </tr>
+      `;
+    });
+    tableHtml += `</tbody></table><div style="margin-top:1rem; text-align:left;"><a href="home.html" class="continue-shop">➕ إضافة المزيد من المنتجات</a></div>`;
+    container.innerHTML = tableHtml;
+  }
+  
+  // اسم التصنيف بالعربي
+  function getCategoryDisplay(cat) {
+    const map = {
+      necklace: "قلادة", bracelet: "سوار", earring: "أقراط", ring: "خاتم",
+      handbag: "حقيبة يد", shoulder: "حقيبة كتف", clutch: "كلتش", tote: "توت باج",
+      classic: "كلاسيكية", modern: "رياضية", gift: "هدايا", travel: "سفر",
+      accessories: "إكسسوار", bags: "حقيبة", cups: "كوب ستانلس"
+    };
+    return map[cat] || cat || "منتج";
+  }
+
+  // أيقونة افتراضية حسب التصنيف
+  function getIconByCategory(cat) {
+    const icons = {
+      necklace: "📿", bracelet: "💍", earring: "💎", ring: "💍",
+      handbag: "👜", shoulder: "👜", clutch: "👛", tote: "🛍️",
+      classic: "🥤", modern: "🥤", gift: "🎁", travel: "🧳"
+    };
+    return icons[cat] || "✨";
+  }
+  
+  // التحقق من صحة نموذج التوصيل
+  function validateShippingForm() {
+    const name = document.getElementById('customerName')?.value.trim();
+    const phone = document.getElementById('customerPhone')?.value.trim();
+    const city = document.getElementById('customerCity')?.value;
+    const address = document.getElementById('customerAddress')?.value.trim();
+    
+    if (!name) {
+      showToast("⚠️ الرجاء إدخال الاسم الكامل");
+      document.getElementById('customerName')?.focus();
+      return false;
+    }
+    if (!phone) {
+      showToast("⚠️ الرجاء إدخال رقم الهاتف");
+      document.getElementById('customerPhone')?.focus();
+      return false;
+    }
+    if (phone.length < 9) {
+      showToast("⚠️ رقم الهاتف يجب أن يكون 9 أرقام على الأقل");
+      document.getElementById('customerPhone')?.focus();
+      return false;
+    }
+    if (!city) {
+      showToast("⚠️ الرجاء اختيار المدينة");
+      document.getElementById('customerCity')?.focus();
+      return false;
+    }
+    if (!address) {
+      showToast("⚠️ الرجاء إدخال العنوان التفصيلي");
+      document.getElementById('customerAddress')?.focus();
+      return false;
+    }
+    return true;
+  }
+  
+  // إتمام الشراء مع حفظ معلومات التوصيل
+  async function proceedToCheckout() {
+    if (unifiedCart.length === 0) {
+      showToast("⚠️ سلة التسوق فارغة، أضيفي منتجات أولاً");
+      return;
+    }
+    
+    // التحقق من صحة نموذج التوصيل
+    if (!validateShippingForm()) {
+      return;
+    }
+    
+    const total = calculateTotals().total;
+    
+    // جمع معلومات العميل
+    const customerInfo = {
+      name: document.getElementById('customerName').value.trim(),
+      phone: document.getElementById('customerPhone').value.trim(),
+      city: document.getElementById('customerCity').value,
+      postalCode: document.getElementById('customerPostal')?.value.trim() || '',
+      address: document.getElementById('customerAddress').value.trim(),
+      notes: document.getElementById('customerNotes')?.value.trim() || ''
+    };
+    
+    // حفظ الطلب في localStorage للمشرف
+    const orders = JSON.parse(localStorage.getItem('alzein_orders') || '[]');
+    const newOrder = {
+      id: 'ORD' + Date.now(),
+      date: new Date().toLocaleString('ar-EG'),
+      items: unifiedCart.map(item => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        icon: item.icon || getIconByCategory(item.category)
+      })),
+      total: total,
+      status: 'pending',
+      customerInfo: customerInfo
+    };
+    orders.push(newOrder);
+    localStorage.setItem('alzein_orders', JSON.stringify(orders));
+    
+    // ============================================
+    // إرسال إشعار إلى الـ Worker (Telegram)
+    // ============================================
+    await sendNotificationToWorker({
+      customerName: customerInfo.name,
+      phone: customerInfo.phone,
+      city: customerInfo.city,
+      address: customerInfo.address,
+      total: total,
+      products: unifiedCart.map(item => ({
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity
+      }))
+    });
+    
+    // تفريغ السلة
+    unifiedCart = [];
+    saveUnifiedCart();
+    
+    // عرض رسالة التأكيد مع معلومات التوصيل
+    alert(`✨ شكراً لتسوقكِ مع By AlZein, ${customerInfo.name}! ✨\n\n` +
+          `📋 رقم الطلب: ${newOrder.id}\n` +
+          `💰 الإجمالي: ${total.toFixed(2)} JD\n\n` +
+          `📍 عنوان التوصيل:\n` +
+          `   المدينة: ${customerInfo.city}\n` +
+          `   العنوان: ${customerInfo.address}\n\n` +
+          `📞 سيتم التواصل معك قريباً على رقم ${customerInfo.phone}\n\n` +
+          `💚 فريق By AlZein يشكرك على ثقتك`);
+    
+    // إعادة تعيين النموذج
+    renderCartUI();
+  }
+  
+  function showToast(msg) {
+    const toast = document.getElementById("toastMsg");
+    if (!toast) return;
+    toast.innerText = msg;
+    toast.classList.add("show");
+    setTimeout(() => toast.classList.remove("show"), 2500);
+  }
+  
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+  
+  // جعل الدوال عامة للاستخدام من onclick
+  window.updateQuantity = updateQuantity;
+  window.removeItem = removeItem;
+  window.clearCart = clearCart;
+  window.proceedToCheckout = proceedToCheckout;
+  
+  // ربط الأزرار
+  document.getElementById('checkoutBtn')?.addEventListener('click', proceedToCheckout);
+  document.getElementById('clearCartBtn')?.addEventListener('click', clearCart);
+  
+  // الاستماع للتغييرات من نوافذ أخرى
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'unified_cart') {
+      loadUnifiedCart();
+    }
+  });
+  
+  // تحميل السلة عند بدء الصفحة
+  loadUnifiedCart();
+</script>
+</body>
+</html>

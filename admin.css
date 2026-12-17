@@ -1,0 +1,489 @@
+:root {
+  --admin-bg: #1a0f06;
+  --admin-surface: #2e1a0e;
+  --admin-surface-2: #24140d;
+  --admin-gold: #d4a843;
+  --admin-caramel: #c9964a;
+  --admin-cream: #f7f0e6;
+  --admin-muted: rgba(237, 224, 204, .68);
+  --admin-border: rgba(201, 150, 74, .25);
+}
+
+@media (max-width: 768px) {
+  body {
+    padding: 0;
+    background:
+      radial-gradient(circle at 100% 0, rgba(201, 150, 74, .12), transparent 28rem),
+      var(--admin-bg);
+  }
+
+  .container {
+    width: 100%;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom));
+  }
+
+  .header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    margin: 0;
+    padding: calc(14px + env(safe-area-inset-top)) 16px 14px;
+    border: 0;
+    border-bottom: 1px solid var(--admin-border);
+    border-radius: 0;
+    background: rgba(36, 20, 13, .94);
+    backdrop-filter: blur(18px);
+    align-items: stretch;
+    text-align: right;
+  }
+
+  .header h1 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.15rem;
+    line-height: 1.25;
+  }
+
+  .header h1 small {
+    display: block;
+    margin-top: 3px;
+    color: var(--admin-muted);
+    font-size: .68rem;
+    font-weight: 400;
+  }
+
+  .admin-mark {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border: 1px solid var(--admin-caramel);
+    border-radius: 14px;
+    background: var(--admin-surface);
+    color: var(--admin-gold);
+    font-family: 'Playfair Display', serif;
+    font-size: .9rem;
+  }
+
+  .header-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    gap: 8px;
+  }
+
+  .header-actions .btn {
+    min-height: 42px;
+    justify-content: center;
+    padding: 8px 6px;
+    font-size: .72rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin: 14px 12px 18px;
+  }
+
+  .stat-card {
+    min-height: 92px;
+    padding: 15px 10px;
+    border-radius: 16px;
+    background: linear-gradient(145deg, var(--admin-surface), var(--admin-surface-2));
+  }
+
+  .stat-number {
+    font-size: 1.65rem;
+  }
+
+  .stat-label {
+    font-size: .72rem;
+  }
+
+  .search-order-box,
+  .telegram-section,
+  .orders-section {
+    margin-right: 12px;
+    margin-left: 12px;
+    border-radius: 18px;
+  }
+
+  .search-order-box {
+    padding: 16px;
+  }
+
+  .search-order-title {
+    align-items: flex-start;
+    font-size: 1rem;
+  }
+
+  .search-order-title span {
+    display: block;
+  }
+
+  .search-order-input-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .search-order-input {
+    grid-column: 1 / -1;
+    min-width: 0;
+    min-height: 48px;
+    border-radius: 12px;
+  }
+
+  .search-order-input-group .btn {
+    min-height: 44px;
+  }
+
+  .tabs {
+    position: sticky;
+    top: calc(132px + env(safe-area-inset-top));
+    z-index: 40;
+    margin: 18px 12px 12px;
+    padding: 6px;
+    overflow-x: auto;
+    border: 1px solid var(--admin-border);
+    border-radius: 16px;
+    background: rgba(46, 26, 14, .96);
+    backdrop-filter: blur(14px);
+    flex-wrap: nowrap;
+  }
+
+  .tab-btn {
+    min-width: 108px;
+    min-height: 44px;
+    padding: 10px 14px;
+    white-space: nowrap;
+  }
+
+  .search-bar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0 12px 12px;
+    padding: 12px;
+    border: 1px solid var(--admin-border);
+    border-radius: 16px;
+  }
+
+  .search-input,
+  .filter-select {
+    min-width: 0;
+    min-height: 46px;
+    border-radius: 12px;
+  }
+
+  .search-input {
+    grid-column: 1 / -1;
+  }
+
+  .search-bar .btn {
+    grid-column: 1 / -1;
+    min-height: 44px;
+  }
+
+  .orders-section {
+    padding: 12px;
+    background: transparent;
+    overflow: visible;
+  }
+
+  .orders-section > div {
+    overflow: visible !important;
+  }
+
+  .orders-table {
+    min-width: 0 !important;
+  }
+
+  .orders-table thead {
+    display: none;
+  }
+
+  .orders-table,
+  .orders-table tbody,
+  .orders-table tr,
+  .orders-table td {
+    display: block;
+    width: 100%;
+  }
+
+  .orders-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .orders-table tr {
+    padding: 14px;
+    border: 1px solid var(--admin-border);
+    border-radius: 18px;
+    background: var(--admin-surface);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+  }
+
+  .orders-table tr:hover {
+    background: var(--admin-surface);
+  }
+
+  .orders-table td {
+    display: flex;
+    min-height: 38px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(201, 150, 74, .1);
+    text-align: left;
+  }
+
+  .orders-table td:last-child {
+    border-bottom: 0;
+  }
+
+  .orders-table td::before {
+    flex: 0 0 auto;
+    color: var(--admin-caramel);
+    font-size: .68rem;
+    font-weight: 500;
+  }
+
+  .orders-table td:nth-child(1)::before { content: "رقم الطلب"; }
+  .orders-table td:nth-child(2)::before { content: "التاريخ"; }
+  .orders-table td:nth-child(3)::before { content: "العميل"; }
+  .orders-table td:nth-child(4)::before { content: "الهاتف"; }
+  .orders-table td:nth-child(5)::before { content: "المدينة"; }
+  .orders-table td:nth-child(6)::before { content: "المنتجات"; }
+  .orders-table td:nth-child(7)::before { content: "الإجمالي"; }
+  .orders-table td:nth-child(8)::before { content: "الحالة"; }
+  .orders-table td:nth-child(9)::before { content: "الإجراءات"; }
+
+  .orders-table td .status-badge {
+    min-height: 38px;
+    max-width: 145px;
+  }
+
+  .orders-table td:last-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .orders-table td:last-child::before {
+    grid-column: 1 / -1;
+  }
+
+  .action-icon {
+    min-height: 42px;
+    padding: 8px 12px;
+  }
+
+  .order-products-grid,
+  .modal-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .order-product-card {
+    border-radius: 14px;
+  }
+
+  .order-product-img,
+  .no-image {
+    height: 110px;
+  }
+
+  .modal {
+    align-items: flex-end;
+  }
+
+  .modal-content {
+    width: 100%;
+    max-width: none;
+    max-height: 88vh;
+    padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
+    border-width: 1px 0 0;
+    border-radius: 24px 24px 0 0;
+  }
+
+  .modal-close {
+    width: 44px;
+    height: 44px;
+  }
+
+  .telegram-section {
+    padding: 16px;
+  }
+
+  .telegram-section > div:last-child {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+
+  .telegram-btn {
+    min-height: 46px;
+    margin: 0;
+  }
+
+  .no-data {
+    padding: 36px 16px;
+  }
+
+  .orders-table td.no-data {
+    display: block;
+    text-align: center;
+  }
+
+  .orders-table td.no-data::before {
+    content: none;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .header-actions .btn:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .order-products-grid,
+  .modal-products {
+    grid-template-columns: 1fr;
+  }
+
+  .search-bar {
+    grid-template-columns: 1fr;
+  }
+
+  .search-input,
+  .search-bar .btn {
+    grid-column: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .tab-btn,
+  .action-icon {
+    transition: none;
+  }
+}
+
+.theme-toggle {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--admin-border);
+  background: var(--admin-surface);
+  color: var(--admin-gold);
+  cursor: pointer;
+  transition: transform .25s ease, background .25s ease, color .25s ease;
+}
+.theme-toggle:hover { transform: translateY(-2px) rotate(8deg); }
+.theme-toggle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+.stat-card,
+.search-order-box,
+.telegram-section,
+.orders-section {
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.theme-switching *, .theme-switching *::before, .theme-switching *::after {
+  transition-duration: .36s !important;
+}
+
+:root[data-theme="light"] {
+  --admin-bg: #f6f0e5;
+  --admin-surface: #fffaf2;
+  --admin-surface-2: #eee2d2;
+  --admin-gold: #9c6b27;
+  --admin-caramel: #b8863b;
+  --admin-cream: #24140d;
+  --admin-muted: rgba(36, 20, 13, .66);
+  --admin-border: rgba(36, 20, 13, .16);
+}
+:root[data-theme="light"] body {
+  background: var(--admin-bg);
+  color: var(--admin-cream);
+}
+:root[data-theme="light"] .header,
+:root[data-theme="light"] .search-order-box,
+:root[data-theme="light"] .tabs,
+:root[data-theme="light"] .search-bar,
+:root[data-theme="light"] .orders-section,
+:root[data-theme="light"] .telegram-section,
+:root[data-theme="light"] .modal-content,
+:root[data-theme="light"] .order-result,
+:root[data-theme="light"] .order-product-card,
+:root[data-theme="light"] .modal-product-card,
+:root[data-theme="light"] .stat-card {
+  background: var(--admin-surface);
+  color: var(--admin-cream);
+  border-color: var(--admin-border);
+}
+:root[data-theme="light"] .search-order-input,
+:root[data-theme="light"] .search-input,
+:root[data-theme="light"] .filter-select {
+  background: #fff;
+  color: var(--admin-cream);
+  border-color: var(--admin-border);
+}
+:root[data-theme="light"] .orders-table tr:hover,
+:root[data-theme="light"] .tab-btn:hover:not(.active) {
+  background: rgba(184, 134, 59, .09);
+}
+:root[data-theme="light"] .order-product-name,
+:root[data-theme="light"] .modal-product-card,
+:root[data-theme="light"] .orders-table td {
+  color: var(--admin-cream);
+}
+:root[data-theme="light"] .no-image {
+  background: var(--admin-surface-2);
+}
+
+@media (max-width: 768px) {
+  .header-actions {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .header-actions .theme-toggle {
+    width: 100%;
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 390px) {
+  .header-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+  .header-actions .theme-toggle {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .theme-toggle:hover,
+  .stat-card:hover,
+  .search-order-box:hover,
+  .telegram-section:hover,
+  .orders-section:hover {
+    transform: none;
+  }
+  .stat-card,
+  .search-order-box,
+  .telegram-section,
+  .orders-section {
+    will-change: auto;
+  }
+}

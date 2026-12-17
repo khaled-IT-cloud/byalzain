@@ -1,0 +1,1358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
+  <meta name="theme-color" content="#24140D"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <link rel="manifest" href="manifest.json"/>
+  <title>By AlZein – إكسسوارات · حقائب · أكواب فاخرة</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="app.css"/>
+  <script defer src="theme.js"></script>
+  <script defer src="app.js"></script>
+  <style>
+    :root {
+      --walnut: #3b2410;
+      --caramel: #c9964a;
+      --cream: #f7f0e6;
+      --parchment: #ede0cc;
+      --gold: #d4a843;
+      --dark: #1a0f06;
+      --mid: #2e1a0e;
+      --white: #fdf9f4;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'Tajawal', sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+      opacity: .45;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 3rem;
+      backdrop-filter: blur(14px);
+      background: rgba(26, 15, 6, .8);
+      border-bottom: 1px solid rgba(201, 150, 74, .12);
+      transition: padding .4s, background .4s;
+    }
+    nav.scrolled {
+      padding: .7rem 3rem;
+      background: rgba(26, 15, 6, .97);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-weight: 300;
+      font-size: 1.6rem;
+      color: var(--gold);
+      text-decoration: none;
+      letter-spacing: .04em;
+      flex-shrink: 0;
+    }
+    .nav-logo span {
+      font-style: normal;
+      font-weight: 500;
+    }
+    .nav-center {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+    .nav-center a {
+      color: var(--parchment);
+      text-decoration: none;
+      font-size: .82rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      position: relative;
+      padding-bottom: 3px;
+    }
+    .nav-center a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      right: 0;
+      width: 0;
+      height: 1px;
+      background: var(--gold);
+      transition: width .35s;
+    }
+    .nav-center a:hover::after {
+      width: 100%;
+    }
+    .empty-space {
+      width: 80px;
+    }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--caramel);
+      transition: all .35s;
+    }
+    .mobile-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, .6);
+      z-index: 299;
+      backdrop-filter: blur(3px);
+    }
+    .mobile-backdrop.open {
+      display: block;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 280px;
+      background: #1e120a;
+      border-left: 1px solid rgba(201, 150, 74, .2);
+      z-index: 300;
+      padding: 5rem 2rem 2rem;
+      flex-direction: column;
+      gap: 1.5rem;
+      transform: translateX(100%);
+      transition: transform .4s cubic-bezier(.4, 0, .2, 1);
+    }
+    .mobile-menu.open {
+      transform: translateX(0);
+      display: flex;
+    }
+    .mobile-menu a {
+      color: var(--parchment);
+      text-decoration: none;
+      font-size: 1.1rem;
+      padding: .7rem 0;
+      border-bottom: 1px solid rgba(201, 150, 74, .1);
+      letter-spacing: .06em;
+      display: block;
+    }
+    .mobile-menu a:hover {
+      color: var(--gold);
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-img {
+      position: absolute;
+      inset: 0;
+      background-image: url('whatsapp unknown 2026-05-18 at 2.10.09 pm/Gemini_Generated_Image_hz62mbhz62mbhz62.png');
+      background-size: cover;
+      background-position: center 30%;
+      filter: brightness(.38) saturate(.8);
+      transform: scale(1.05);
+      animation: slowZoom 18s ease-in-out infinite alternate;
+    }
+    @keyframes slowZoom {
+      from { transform: scale(1.05); }
+      to { transform: scale(1.12); }
+    }
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, var(--dark) 0%, transparent 40%), linear-gradient(to bottom, rgba(26, 15, 6, .5) 0%, transparent 30%), radial-gradient(ellipse 70% 60% at 50% 60%, rgba(201, 150, 74, .1) 0%, transparent 70%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(201, 150, 74, .4);
+      padding: .35rem 1.4rem;
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--caramel);
+      margin-bottom: 2rem;
+      opacity: 0;
+      animation: fadeUp .8s ease .3s forwards;
+    }
+    .hero-logo-circle {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 2rem;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #5a3215 0%, #1e0e05 100%);
+      border: 2px solid var(--caramel);
+      box-shadow: 0 0 80px rgba(201, 150, 74, .3), inset 0 0 40px rgba(0, 0, 0, .5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      animation: fadeUp 1s ease .5s forwards;
+    }
+    .hero-logo-circle::before {
+      content: '';
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1px solid rgba(201, 150, 74, .25);
+    }
+    .hero-logo-circle .lby {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--caramel);
+      line-height: 1.2;
+    }
+    .hero-logo-circle .lbrand {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+    }
+    .hero-logo-circle .ltag {
+      font-size: .48rem;
+      letter-spacing: .16em;
+      color: var(--parchment);
+      margin-top: .3rem;
+      text-transform: uppercase;
+    }
+    .hero-logo-circle .lleaf {
+      font-size: .9rem;
+      color: var(--caramel);
+      margin-top: .2rem;
+    }
+    .hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 400;
+      line-height: 1.1;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+      opacity: 0;
+      animation: fadeUp .9s ease .7s forwards;
+    }
+    .hero-h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero-sub {
+      font-size: 1rem;
+      color: rgba(237, 224, 204, .75);
+      font-weight: 300;
+      line-height: 1.9;
+      max-width: 500px;
+      margin: 0 auto 2.4rem;
+      opacity: 0;
+      animation: fadeUp .9s ease .9s forwards;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      opacity: 0;
+      animation: fadeUp .9s ease 1.05s forwards;
+    }
+    .btn-gold {
+      background: var(--caramel);
+      color: var(--dark);
+      border: none;
+      padding: .8rem 2.2rem;
+      font-family: 'Tajawal', sans-serif;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background .3s, transform .2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-gold:hover {
+      background: var(--gold);
+      transform: translateY(-2px);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: var(--caramel);
+      border: 1px solid var(--caramel);
+      padding: .8rem 2.2rem;
+      font-family: 'Tajawal', sans-serif;
+      font-size: .88rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all .3s;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-ghost:hover {
+      background: rgba(201, 150, 74, .1);
+      transform: translateY(-2px);
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* MARQUEE */
+    .marquee-wrap {
+      overflow: hidden;
+      background: var(--caramel);
+      padding: .7rem 0;
+    }
+    .marquee-track {
+      display: flex;
+      white-space: nowrap;
+      animation: marquee 22s linear infinite;
+    }
+    .marquee-track span {
+      font-size: .72rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--dark);
+      font-weight: 700;
+      padding: 0 2rem;
+    }
+    .marquee-track .sep {
+      color: rgba(26, 15, 6, .4);
+    }
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 6rem 3rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .sec-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: .92rem;
+      color: var(--caramel);
+      letter-spacing: .2em;
+      margin-bottom: .6rem;
+    }
+    .sec-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 4vw, 3rem);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--cream);
+      margin-bottom: 1.2rem;
+    }
+    .sec-h2 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .sec-body {
+      color: var(--parchment);
+      font-weight: 300;
+      line-height: 2;
+      font-size: .98rem;
+    }
+    .divider {
+      text-align: center;
+      padding: 1rem 0;
+      color: var(--caramel);
+      letter-spacing: .5em;
+      opacity: .5;
+      font-size: 1.1rem;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .85s ease, transform .85s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+    .about-img-wrap {
+      position: relative;
+    }
+    .about-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      border: 1px solid rgba(201, 150, 74, .2);
+      filter: brightness(.85) saturate(.9);
+    }
+    .about-img-badge {
+      position: absolute;
+      bottom: -1.5rem;
+      right: -1.5rem;
+      background: var(--caramel);
+      color: var(--dark);
+      padding: 1.4rem 1.6rem;
+      text-align: center;
+      font-family: 'Playfair Display', serif;
+    }
+    .about-img-badge strong {
+      display: block;
+      font-size: 2rem;
+      line-height: 1;
+    }
+    .about-img-badge span {
+      font-size: .7rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem;
+      margin-top: 1.8rem;
+    }
+    .badge {
+      background: rgba(201, 150, 74, .08);
+      border: 1px solid rgba(201, 150, 74, .25);
+      color: var(--caramel);
+      padding: .3rem .9rem;
+      font-size: .75rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+    }
+
+    /* CATEGORIES */
+    .cats-wrap {
+      padding: 5rem 3rem 7rem;
+      background: linear-gradient(180deg, rgba(59, 36, 16, .15) 0%, transparent 100%);
+    }
+    .cats-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .cats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .cat-card {
+      position: relative;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid rgba(201, 150, 74, .18);
+      display: block;
+      text-decoration: none;
+      transition: transform .4s, box-shadow .4s;
+    }
+    .cat-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .5);
+    }
+    .cat-card img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      filter: brightness(.45) saturate(.7);
+      transition: filter .6s, transform .6s;
+    }
+    .cat-card:hover img {
+      filter: brightness(.55) saturate(.85);
+      transform: scale(1.05);
+    }
+    .cat-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(26, 15, 6, .95) 0%, rgba(26, 15, 6, .3) 60%, transparent 100%);
+    }
+    .cat-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 80%, rgba(201, 150, 74, .12), transparent 70%);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+    .cat-card:hover .cat-glow {
+      opacity: 1;
+    }
+    .cat-body {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 2rem 1.8rem;
+      text-align: center;
+    }
+    .cat-icon-wrap {
+      width: 60px;
+      height: 60px;
+      margin: 0 auto 1rem;
+      border: 1px solid rgba(201, 150, 74, .35);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+      background: rgba(201, 150, 74, .08);
+      transition: background .35s, transform .35s;
+    }
+    .cat-card:hover .cat-icon-wrap {
+      background: rgba(201, 150, 74, .2);
+      transform: scale(1.08);
+    }
+    .cat-en {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      color: var(--cream);
+      line-height: 1;
+    }
+    .cat-ar {
+      font-size: .92rem;
+      color: var(--caramel);
+      margin-top: .3rem;
+      letter-spacing: .04em;
+    }
+    .cat-desc {
+      font-size: .78rem;
+      color: rgba(237, 224, 204, .55);
+      margin-top: .6rem;
+      line-height: 1.65;
+      font-weight: 300;
+    }
+    .cat-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      margin-top: 1rem;
+      font-size: .75rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      transform: translateY(6px);
+      transition: all .35s;
+    }
+    .cat-card:hover .cat-cta {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* WHY */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .why-card {
+      background: linear-gradient(145deg, rgba(59, 36, 16, .5), rgba(30, 18, 10, .7));
+      border: 1px solid rgba(201, 150, 74, .18);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform .35s, border-color .35s;
+    }
+    .why-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 2px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      transform: scaleX(0);
+      transition: transform .45s;
+    }
+    .why-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(201, 150, 74, .4);
+    }
+    .why-card:hover::before {
+      transform: scaleX(1);
+    }
+    .why-icon {
+      font-size: 2.4rem;
+      margin-bottom: 1rem;
+    }
+    .why-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: .6rem;
+    }
+    .why-desc {
+      font-size: .82rem;
+      color: rgba(237, 224, 204, .6);
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #0f0803;
+      padding: 3rem;
+      border-top: 1px solid rgba(201, 150, 74, .1);
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 2rem;
+    }
+    .footer-col h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .footer-col p, .footer-col a {
+      color: rgba(237, 224, 204, .45);
+      font-size: .83rem;
+      line-height: 1.9;
+      text-decoration: none;
+      display: block;
+      transition: color .25s;
+    }
+    .footer-col a:hover {
+      color: var(--caramel);
+    }
+    .footer-bottom {
+      text-align: center;
+      border-top: 1px solid rgba(201, 150, 74, .08);
+      padding-top: 1.5rem;
+    }
+    .footer-bottom p {
+      color: rgba(237, 224, 204, .25);
+      font-size: .78rem;
+      letter-spacing: .1em;
+    }
+    .footer-bottom span {
+      color: var(--caramel);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+      .why-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    @media (max-width: 768px) {
+      nav {
+        padding: 1rem 1.2rem;
+      }
+      nav.scrolled {
+        padding: .7rem 1.2rem;
+      }
+      .nav-center {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+      .mobile-menu {
+        display: flex;
+      }
+      .section {
+        padding: 4rem 1.5rem;
+      }
+      .cats-wrap {
+        padding: 3rem 1.5rem 4rem;
+      }
+      .about-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .about-img-badge {
+        right: .5rem;
+        bottom: -.8rem;
+      }
+      .cats-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .5rem;
+      }
+      .why-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .hero-content {
+        padding: 7rem 1.5rem 3rem;
+      }
+      .hero-logo-circle {
+        width: 150px;
+        height: 150px;
+      }
+      .hero-logo-circle .lbrand {
+        font-size: 1.8rem;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+      footer {
+        padding: 2rem 1.5rem;
+      }
+    }
+    @media (max-width: 480px) {
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero-btns {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">by <span>AlZein</span></a>
+  <ul class="nav-center">
+    <li><a href="#about">من نحن</a></li>
+    <li><a href="#categories">المنتجات</a></li>
+    <li><a href="#why">لماذا نحن</a></li>
+    <li><a href="#footer">تواصلي معنا</a></li>
+  </ul>
+  <div class="empty-space"></div>
+  <button class="hamburger" id="ham" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-backdrop" id="mobileBackdrop" onclick="closeMenu()"></div>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about" onclick="closeMenu()">من نحن</a>
+  <a href="#categories" onclick="closeMenu()">المنتجات</a>
+  <a href="#why" onclick="closeMenu()">لماذا نحن</a>
+  <a href="#footer" onclick="closeMenu()">تواصلي معنا</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-img"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ كولكشن 2027 ✦</div>
+    <div class="hero-logo-circle">
+      <div class="lby">By</div>
+      <div class="lbrand">AlZein</div>
+      <div class="ltag">Accessories · Bags · Cups</div>
+      <div class="lleaf">🌿</div>
+    </div>
+    <h1 class="hero-h1">اكتشفي <em>أناقتكِ</em><br/>الحقيقية</h1>
+    <p class="hero-sub">مجموعة مختارة بعناية من الإكسسوارات والحقائب الراقية وأكواب الستانلس — لأن كل تفصيلة تعكس شخصيّتكِ</p>
+    <div class="hero-btns">
+      <a href="#categories" class="btn-gold">تصفّحي المجموعات</a>
+      <a href="#about" class="btn-ghost">اعرفي أكثر</a>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section">
+    <div class="about-grid">
+      <div class="about-img-wrap reveal">
+        <img class="about-img" src="WhatsApp Unknown 2026-05-18 at 2.10.09 PM/Gemini_Generated_Image_hz62mbhz62mbhz62.png"By AlZein" loading="lazy"/>
+        <div class="about-img-badge"><strong>2027</strong><span>الكولكشن الجديد</span></div>
+      </div>
+      <div class="reveal" style="transition-delay:.2s">
+        <div class="sec-label">✦ قصتنا ✦</div>
+        <h2 class="sec-h2">من نحن — <em>By AlZein</em></h2>
+        <p class="sec-body">"بـ الزين" هو أكثر من متجر — إنّه وجهةٌ للمرأة التي تقدّر الجمال بكل تفاصيله. نقدّم لكِ تشكيلة فريدة من الإكسسوارات الأنيقة والحقائب الراقية وأكواب الستانلس الفاخرة.<br/><br/>نؤمن بأن الأناقة الحقيقية تنبع من الاهتمام بالتفاصيل، ولهذا نحرص على أن يكون كل منتج مزيجًا من الجودة والذوق الرفيع — لأنكِ تستحقين الأجمل دائمًا.</p>
+        <div class="badges">
+          <span class="badge">✓ جودة عالية</span>
+          <span class="badge">✓ تصاميم حصرية</span>
+          <span class="badge">✓ شحن سريع</span>
+          <span class="badge">✓ إرجاع مضمون</span>
+          <span class="badge">✓ دفع آمن</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider">✦ · · · ✦ · · · ✦</div>
+
+<!-- CATEGORIES -->
+<div class="cats-wrap" id="categories">
+  <div class="cats-header reveal">
+    <div class="sec-label" style="text-align:center">✦ مجموعاتنا ✦</div>
+    <h2 class="sec-h2" style="text-align:center">عالم <em>AlZein</em> بين يديكِ</h2>
+  </div>
+  <div class="cats-grid">
+    <a href="accessories.html" class="cat-card reveal" style="transition-delay:.1s">
+      <img src="WhatsApp Unknown 2026-05-18 at 2.10.09 PM/jj/WhatsApp Image 2026-05-18 at 1.54.22 PM (5).jpeg" alt="Accessories" loading="lazy"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-glow"></div>
+      <div class="cat-body">
+        <div class="cat-icon-wrap">💍</div>
+        <div class="cat-en">Accessories</div>
+        <div class="cat-ar">إكسسوارات</div>
+        <div class="cat-desc">أساور، قلائد، خواتم، وكل ما يُكمل إطلالتكِ</div>
+        <div class="cat-cta">تصفّح الآن ←</div>
+      </div>
+    </a>
+    <a href="bags.html" class="cat-card reveal" style="transition-delay:.2s">
+      <img src="WhatsApp Unknown 2026-05-18 at 2.10.09 PM/bags/WhatsApp Image 2026-05-18 at 1.54.26 PM (2).jpeg" alt="Bags" loading="lazy"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-glow"></div>
+      <div class="cat-body">
+        <div class="cat-icon-wrap">👜</div>
+        <div class="cat-en">Bags</div>
+        <div class="cat-ar">حقائب</div>
+        <div class="cat-desc">حقائب يد، كتف ومناسبات — أناقة تُرافقكِ</div>
+        <div class="cat-cta">تصفّح الآن ←</div>
+      </div>
+    </a>
+    <a href="cups.html" class="cat-card reveal" style="transition-delay:.3s">
+      <img src="WhatsApp Unknown 2026-05-18 at 2.10.09 PM/cups/WhatsApp Image 2026-05-18 at 3.58.43 PM.jpeg" alt="Cups" loading="lazy"/>
+      <div class="cat-overlay"></div>
+      <div class="cat-glow"></div>
+      <div class="cat-body">
+        <div class="cat-icon-wrap">🥤</div>
+        <div class="cat-en">Cups</div>
+        <div class="cat-ar">أكواب ستانلس</div>
+        <div class="cat-desc">أكواب عازلة للحرارة، صحية وعصرية لكل يوم</div>
+        <div class="cat-cta">تصفّح الآن ←</div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<div class="divider">✦ · · · ✦ · · · ✦</div>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="section">
+    <div class="reveal" style="text-align:center">
+      <div class="sec-label">✦ لماذا AlZein ✦</div>
+      <h2 class="sec-h2">لأنكِ <em>تستحقين</em> الأفضل</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal"><div class="why-icon">💎</div><div class="why-title">جودة مضمونة</div><div class="why-desc">كل منتج يمرّ بمعايير جودة صارمة قبل أن يصل إليكِ</div></div>
+      <div class="why-card reveal"><div class="why-icon">🚚</div><div class="why-title">شحن سريع</div><div class="why-desc">توصيل لجميع المحافظات خلال 1–3 أيام عمل</div></div>
+      <div class="why-card reveal"><div class="why-icon">🔄</div><div class="why-title">إرجاع مجاني</div><div class="why-desc">غير راضية؟ أعيدي المنتج خلال 7 أيام بكل سهولة</div></div>
+      <div class="why-card reveal"><div class="why-icon">🔒</div><div class="why-title">دفع آمن</div><div class="why-desc">بياناتكِ محمية 100% عبر بروتوكولات تشفير متقدمة</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="footer-inner">
+    <div class="footer-col">
+      <h4>By AlZein</h4>
+      <p>وجهتكِ الأولى للإكسسوارات الأنيقة، الحقائب الراقية، وأكواب الستانلس الفاخرة.</p>
+    </div>
+    <div class="footer-col">
+      <h4>روابط سريعة</h4>
+      <a href="#about">من نحن</a>
+      <a href="#categories">المنتجات</a>
+      <a href="#why">لماذا نحن</a>
+    </div>
+    <div class="footer-col">
+      <h4>تواصلي معنا</h4>
+      <a href="https://www.instagram.com/by_alzein00" target="_blank">📷 إنستغرام</a>
+      <a href="https://wa.me/962799110909" target="_blank">💬 واتساب</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2027 <span>By AlZein</span> — Accessories · Bags · Cups · صُنع بكل حب لكل امرأة تقدّر الجمال</p>
+  </div>
+</footer>
+
+<!-- زر السلة الموحدة والنافذة المنبثقة -->
+<style>
+.unified-cart-btn {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    background: var(--caramel, #c9964a);
+    border: none;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 1000;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+}
+.unified-cart-btn:hover {
+    transform: scale(1.1);
+    background: var(--gold, #d4a843);
+}
+.cart-badge {
+    position: absolute;
+    top: -5px;
+    right: -5px;
+    background: #e74c3c;
+    color: white;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+.cart-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+}
+.cart-drawer-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+.cart-drawer-content {
+    position: fixed;
+    top: 0;
+    left: -400px;
+    width: 400px;
+    max-width: 90vw;
+    height: 100%;
+    background: var(--mid, #2e1a0e);
+    z-index: 1002;
+    transition: left 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    box-shadow: -5px 0 30px rgba(0,0,0,0.5);
+}
+.cart-drawer-content.active {
+    left: 0;
+}
+.drawer-header {
+    padding: 20px;
+    border-bottom: 1px solid rgba(201,150,74,0.2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.drawer-header h3 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold, #d4a843);
+}
+.drawer-close {
+    background: none;
+    border: none;
+    color: var(--caramel);
+    font-size: 24px;
+    cursor: pointer;
+}
+.drawer-body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+.drawer-footer {
+    padding: 20px;
+    border-top: 1px solid rgba(201,150,74,0.2);
+}
+.drawer-item {
+    display: flex;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(201,150,74,0.1);
+}
+.drawer-item-img {
+    width: 55px;
+    height: 55px;
+    background: var(--walnut);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    border-radius: 8px;
+}
+.drawer-item-details {
+    flex: 1;
+}
+.drawer-item-name {
+    color: var(--cream);
+    font-size: 14px;
+}
+.drawer-item-price {
+    color: var(--caramel);
+    font-size: 12px;
+    margin-top: 4px;
+}
+.drawer-item-qty {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+}
+.drawer-qty-btn {
+    background: rgba(201,150,74,0.15);
+    border: 1px solid rgba(201,150,74,0.3);
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+    color: var(--caramel);
+}
+.empty-drawer {
+    text-align: center;
+    padding: 40px 20px;
+    color: rgba(237,224,204,0.5);
+}
+.checkout-drawer-btn {
+    width: 100%;
+    background: var(--caramel);
+    border: none;
+    color: var(--dark);
+    padding: 12px;
+    font-family: 'Tajawal', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 10px;
+}
+</style>
+
+<div class="unified-cart-btn" onclick="toggleCartDrawer()">
+    🛍
+    <span class="cart-badge" id="unifiedCartBadge">0</span>
+</div>
+
+<div class="cart-drawer-overlay" id="cartDrawerOverlay" onclick="toggleCartDrawer()"></div>
+<div class="cart-drawer-content" id="cartDrawerContent">
+    <div class="drawer-header">
+        <h3>🛍 سلة التسوق الموحدة</h3>
+        <button class="drawer-close" onclick="toggleCartDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="cartDrawerBody">
+        <div class="empty-drawer">🛒 سلتك فارغة<br><small>أضيفي منتجات من المتجر</small></div>
+    </div>
+    <div class="drawer-footer" id="cartDrawerFooter" style="display:none;">
+        <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+            <span>الإجمالي:</span>
+            <strong id="drawerTotal" style="color:var(--gold);">0.00 JD</strong>
+        </div>
+        <button class="checkout-drawer-btn" onclick="proceedToCheckout()">إتمام الشراء →</button>
+        <button class="checkout-drawer-btn" style="background:transparent; border:1px solid var(--caramel); margin-top:8px;" onclick="viewFullCart()">عرض السلة كاملة</button>
+    </div>
+</div>
+
+<script>
+  // ------------------- السلة الموحدة -------------------
+  let unifiedCart = [];
+
+  function loadUnifiedCart() {
+    const stored = localStorage.getItem("unified_cart");
+    if (stored) {
+      try { unifiedCart = JSON.parse(stored); } catch(e) { unifiedCart = []; }
+    } else { unifiedCart = []; }
+    updateCartBadge();
+    renderCartDrawer();
+  }
+
+  function saveUnifiedCart() {
+    localStorage.setItem("unified_cart", JSON.stringify(unifiedCart));
+    updateCartBadge();
+    renderCartDrawer();
+  }
+
+  function updateCartBadge() {
+    const total = unifiedCart.reduce((sum, item) => sum + item.quantity, 0);
+    const badge = document.getElementById('unifiedCartBadge');
+    if (badge) badge.innerText = total;
+  }
+
+  function updateQuantityInCart(id, delta) {
+    const index = unifiedCart.findIndex(item => item.id === id);
+    if (index !== -1) {
+      const newQty = unifiedCart[index].quantity + delta;
+      if (newQty <= 0) {
+        unifiedCart.splice(index, 1);
+      } else {
+        unifiedCart[index].quantity = newQty;
+      }
+      saveUnifiedCart();
+    }
+  }
+
+  function removeFromCart(id) {
+    unifiedCart = unifiedCart.filter(item => item.id !== id);
+    saveUnifiedCart();
+    showToastMessage("🗑 تم إزالة المنتج");
+  }
+
+  function renderCartDrawer() {
+    const body = document.getElementById('cartDrawerBody');
+    const footer = document.getElementById('cartDrawerFooter');
+    const totalSpan = document.getElementById('drawerTotal');
+    
+    if (!unifiedCart.length) {
+      if (body) body.innerHTML = `<div class="empty-drawer">🛒 سلتك فارغة<br><small>أضيفي منتجات من المتجر</small></div>`;
+      if (footer) footer.style.display = 'none';
+      return;
+    }
+    
+    if (footer) footer.style.display = 'block';
+    
+    const total = unifiedCart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+    if (totalSpan) totalSpan.innerText = total.toFixed(2) + ' JD';
+    
+    let html = '';
+    unifiedCart.forEach((item) => {
+      html += `
+        <div class="drawer-item">
+          <div class="drawer-item-img">${item.icon || '🛍️'}</div>
+          <div class="drawer-item-details">
+            <div class="drawer-item-name">${escapeHtml(item.name)}</div>
+            <div class="drawer-item-price">${item.price.toFixed(2)} JD</div>
+            <div class="drawer-item-qty">
+              <button class="drawer-qty-btn" onclick="updateQuantityInCart('${item.id}', -1)">−</button>
+              <span style="min-width:25px; text-align:center;">${item.quantity}</span>
+              <button class="drawer-qty-btn" onclick="updateQuantityInCart('${item.id}', 1)">+</button>
+              <button class="drawer-qty-btn" onclick="removeFromCart('${item.id}')" style="margin-right:8px;">🗑</button>
+            </div>
+          </div>
+        </div>
+      `;
+    });
+    if (body) body.innerHTML = html;
+  }
+
+  function toggleCartDrawer() {
+    const overlay = document.getElementById('cartDrawerOverlay');
+    const drawer = document.getElementById('cartDrawerContent');
+    if (overlay) overlay.classList.toggle('active');
+    if (drawer) drawer.classList.toggle('active');
+    renderCartDrawer();
+  }
+
+  function viewFullCart() {
+    window.location.href = 'cart.html';
+  }
+
+  function proceedToCheckout() {
+    if (unifiedCart.length === 0) {
+      showToastMessage("⚠️ سلتك فارغة");
+      return;
+    }
+    const total = unifiedCart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+    
+    const customerName = prompt("👤 أدخل اسمك الكامل:");
+    if (!customerName) {
+      showToastMessage("الرجاء إدخال الاسم");
+      return;
+    }
+    const customerPhone = prompt("📞 أدخل رقم هاتفك للتواصل:");
+    if (!customerPhone) {
+      showToastMessage("الرجاء إدخال رقم الهاتف");
+      return;
+    }
+    
+    const orders = JSON.parse(localStorage.getItem('alzein_orders') || '[]');
+    const newOrder = {
+      id: 'ORD' + Date.now(),
+      date: new Date().toLocaleString('ar-EG'),
+      items: unifiedCart.map(item => ({
+        id: item.id,
+        name: item.name,
+        price: item.price,
+        quantity: item.quantity,
+        icon: item.icon
+      })),
+      total: total,
+      status: 'pending',
+      customerInfo: { name: customerName, phone: customerPhone }
+    };
+    orders.push(newOrder);
+    localStorage.setItem('alzein_orders', JSON.stringify(orders));
+    
+    localStorage.setItem('unified_cart', JSON.stringify([]));
+    unifiedCart = [];
+    updateCartBadge();
+    renderCartDrawer();
+    
+    alert(`✨ شكراً لتسوقكِ مع By AlZein, ${customerName}! ✨\n\nرقم الطلب: ${newOrder.id}\nالإجمالي: ${total.toFixed(2)} JD\n\nسيتم التواصل معك قريباً على رقم ${customerPhone}`);
+    toggleCartDrawer();
+  }
+
+  function showToastMessage(msg) {
+    let toast = document.getElementById('unifiedToast');
+    if (!toast) {
+      toast = document.createElement('div');
+      toast.id = 'unifiedToast';
+      toast.style.cssText = 'position:fixed;bottom:100px;left:20px;background:#3b2410;border:1px solid #c9964a;color:#f7f0e6;padding:10px 20px;border-radius:8px;z-index:2000;opacity:0;transition:opacity 0.3s;pointer-events:none;';
+      document.body.appendChild(toast);
+    }
+    toast.innerText = msg;
+    toast.style.opacity = '1';
+    setTimeout(() => { toast.style.opacity = '0'; }, 2500);
+  }
+
+  function escapeHtml(str) {
+    if (!str) return '';
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  // ------------------- دوال إضافية -------------------
+  function toggleMenu() {
+    document.getElementById('ham').classList.toggle('open');
+    document.getElementById('mobileMenu').classList.toggle('open');
+    document.getElementById('mobileBackdrop').classList.toggle('open');
+  }
+
+  function closeMenu() {
+    document.getElementById('ham').classList.remove('open');
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('mobileBackdrop').classList.remove('open');
+  }
+
+  // جعل الدوال عامة
+  window.updateQuantityInCart = updateQuantityInCart;
+  window.removeFromCart = removeFromCart;
+  window.toggleCartDrawer = toggleCartDrawer;
+  window.viewFullCart = viewFullCart;
+  window.proceedToCheckout = proceedToCheckout;
+  window.toggleMenu = toggleMenu;
+  window.closeMenu = closeMenu;
+
+  // Marquee
+  const items = ['إكسسوارات أنيقة', 'حقائب راقية', 'أكواب ستانلس', 'تصاميم حصرية', 'جودة مضمونة', 'شحن سريع'];
+  const marquee = document.getElementById('marquee');
+  const row = items.map(t => `<span>${t}</span><span class="sep">·</span>`).join('');
+  if (marquee) marquee.innerHTML = row + row;
+
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    const nav = document.getElementById('navbar');
+    if (nav) nav.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Reveal animation
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: .1 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // تهيئة السلة
+  loadUnifiedCart();
+  
+  window.addEventListener('storage', (e) => {
+    if (e.key === 'unified_cart') loadUnifiedCart();
+  });
+</script>
+<!-- زر المشرف المخفي (يظهر فقط عند التمرير أو للمشرف) -->
+<style>
+.admin-secret-btn {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    background: rgba(201,150,74,0.15);
+    border: 1px solid rgba(201,150,74,0.3);
+    color: rgba(201,150,74,0.4);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    backdrop-filter: blur(3px);
+}
+.admin-secret-btn:hover {
+    background: rgba(201,150,74,0.4);
+    color: var(--caramel);
+    border-color: var(--caramel);
+    width: 40px;
+    height: 40px;
+    font-size: 16px;
+}
+/* إخفاء الزر بشكل أكبر على الجوال */
+@media (max-width: 768px) {
+    .admin-secret-btn {
+        width: 25px;
+        height: 25px;
+        font-size: 10px;
+        bottom: 5px;
+        right: 5px;
+    }
+}
+</style>
+
+<a href="admin.html" class="admin-secret-btn" title="لوحة التحكم (للمشرف فقط)">
+    👑
+</a>
+</body>
+</html>
