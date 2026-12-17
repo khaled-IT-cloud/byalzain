@@ -424,9 +424,9 @@ footer span, .footer-col h4 { color: #d8b06f !important; }
 .app-install-action {
   min-height: 40px;
   padding: 0 14px;
-  border: 1px solid var(--espresso);
-  background: var(--espresso);
-  color: #fff;
+  border: 1px solid var(--gold);
+  background: var(--gold) !important;
+  color: #1a0f06 !important;
   cursor: pointer;
   white-space: nowrap;
 }
