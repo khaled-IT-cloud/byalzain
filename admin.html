@@ -412,6 +412,21 @@
   </style>
 </head>
 <body>
+<script>
+  (function () {
+    const ADMIN_PASSWORD = "password";
+
+    if (sessionStorage.getItem("admin_authenticated") === "true") return;
+
+    const enteredPassword = prompt("ادخل رمز المشرف:");
+    if (enteredPassword === ADMIN_PASSWORD) {
+      sessionStorage.setItem("admin_authenticated", "true");
+      return;
+    }
+
+    window.location.replace("index.html");
+  })();
+</script>
 <div class="container">
   <!-- Header -->
   <div class="header">
