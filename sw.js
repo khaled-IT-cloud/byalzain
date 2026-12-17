@@ -1,4 +1,4 @@
-const CACHE = 'alzein-v2';
+const CACHE = 'alzein-v3';
 const CORE = [
   './',
   './index.html',
@@ -11,7 +11,7 @@ const CORE = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './whatsapp unknown 2026-05-18 at 2.10.09 pm/Gemini_Generated_Image_hz62mbhz62mbhz62.png'
+  './whatsapp unknown 2026-05-18 at 2.10.09 pm/gemini_generated_image_hz62mbhz62mbhz62.png'
 ];
 
 self.addEventListener('install', event => {
