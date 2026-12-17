@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0"/>
   <meta name="theme-color" content="#24140D"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png"/>
+  <link rel="apple-touch-icon" href="icon-192.png"/>
   <link rel="manifest" href="manifest.json"/>
   <title>By AlZein – أكواب ستانلس ستيل فاخرة</title>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;1,300&family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet"/>
@@ -78,7 +80,13 @@
       .filter-btn{padding:.4rem 1rem;font-size:.7rem;}
     }
     @media (max-width:480px){
-      .cups-grid{gap:1rem;}
+      .cups-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;}
+      .prod-info{padding:.7rem .55rem;}
+      .prod-category{font-size:.55rem;}
+      .prod-name{font-size:.75rem;}
+      .prod-price{font-size:.75rem;}
+      .old-price{font-size:.65rem;}
+      .btn-add{min-height:36px;padding:.35rem .25rem;margin-top:.65rem;font-size:.65rem;}
     }
   </style>
 </head>
